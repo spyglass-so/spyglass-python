@@ -2,4 +2,4 @@
 
 import typing
 
-SearchMediaRequestChannelItem = typing.Union[typing.Literal["META_AD", "INSTAGRAM", "TIKTOK"], typing.Any]
+SearchMediaRequestChannelItem = typing.Union[typing.Literal["META_AD", "INSTAGRAM", "TIKTOK", "GOOGLE_AD"], typing.Any]
