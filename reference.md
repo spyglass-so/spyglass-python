@@ -1970,8 +1970,7 @@ one you pick.
 | Field | Details |
 | --- | --- |
 | `igUsername` | Instagram handle. A leading `@` is ignored. |
-| `tagged` | Optional. `true` returns posts the account is tagged in. Omit it for the account's own posts. Cannot be combined with `postType=reels`. |
-| `postType` | Optional, Instagram only. `posts` (default) or `reels`. Cannot be combined with `tagged`. |
+| `postType` | Optional, Instagram only. `posts` (default) or `reels`. |
 | `includeTranscript` | Optional. `true` transcribes each video and returns `transcript`. Omit it or send `false` to skip transcription. The call takes longer. |
 | `limit` | Optional. Default 20, max 120. |
 | `sortBy` | Ignored. Posts are always most recent. |
@@ -2042,7 +2041,7 @@ client.account.posts(
 <dl>
 <dd>
 
-**tiktok_username:** `typing.Optional[str]` — TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored. Do not send tagged.
+**tiktok_username:** `typing.Optional[str]` — TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored.
     
 </dd>
 </dl>
@@ -2050,7 +2049,7 @@ client.account.posts(
 <dl>
 <dd>
 
-**facebook_ad_library_id:** `typing.Optional[str]` — Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions. Do not send tagged.
+**facebook_ad_library_id:** `typing.Optional[str]` — Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions.
     
 </dd>
 </dl>
@@ -2058,15 +2057,7 @@ client.account.posts(
 <dl>
 <dd>
 
-**tagged:** `typing.Optional[PostsAccountRequestTagged]` — Only with igUsername. true returns posts the account is tagged in. Omit for the account’s own posts.
-    
-</dd>
-</dl>
-
-<dl>
-<dd>
-
-**post_type:** `typing.Optional[PostsAccountRequestPostType]` — Only with igUsername. posts (default) or reels. Cannot be combined with tagged. Rejected for other identifiers.
+**post_type:** `typing.Optional[PostsAccountRequestPostType]` — Only with igUsername. posts (default) or reels. Rejected for other identifiers.
     
 </dd>
 </dl>

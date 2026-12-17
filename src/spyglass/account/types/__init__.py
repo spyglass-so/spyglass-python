@@ -37,7 +37,6 @@ if typing.TYPE_CHECKING:
     from .posts_account_request_include_transcript import PostsAccountRequestIncludeTranscript
     from .posts_account_request_post_type import PostsAccountRequestPostType
     from .posts_account_request_sort_by import PostsAccountRequestSortBy
-    from .posts_account_request_tagged import PostsAccountRequestTagged
     from .posts_account_response import PostsAccountResponse
     from .posts_account_response_media_item import PostsAccountResponseMediaItem
     from .posts_account_response_media_item_brand import PostsAccountResponseMediaItemBrand
@@ -87,7 +86,6 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostsAccountRequestIncludeTranscript": ".posts_account_request_include_transcript",
     "PostsAccountRequestPostType": ".posts_account_request_post_type",
     "PostsAccountRequestSortBy": ".posts_account_request_sort_by",
-    "PostsAccountRequestTagged": ".posts_account_request_tagged",
     "PostsAccountResponse": ".posts_account_response",
     "PostsAccountResponseMediaItem": ".posts_account_response_media_item",
     "PostsAccountResponseMediaItemBrand": ".posts_account_response_media_item_brand",
@@ -157,7 +155,6 @@ __all__ = [
     "PostsAccountRequestIncludeTranscript",
     "PostsAccountRequestPostType",
     "PostsAccountRequestSortBy",
-    "PostsAccountRequestTagged",
     "PostsAccountResponse",
     "PostsAccountResponseMediaItem",
     "PostsAccountResponseMediaItemBrand",

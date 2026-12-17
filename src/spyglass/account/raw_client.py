@@ -38,7 +38,6 @@ from .types.landing_pages_account_response import LandingPagesAccountResponse
 from .types.posts_account_request_include_transcript import PostsAccountRequestIncludeTranscript
 from .types.posts_account_request_post_type import PostsAccountRequestPostType
 from .types.posts_account_request_sort_by import PostsAccountRequestSortBy
-from .types.posts_account_request_tagged import PostsAccountRequestTagged
 from .types.posts_account_response import PostsAccountResponse
 from pydantic import ValidationError
 
@@ -859,7 +858,6 @@ class RawAccountClient:
         ig_username: typing.Optional[str] = None,
         tiktok_username: typing.Optional[str] = None,
         facebook_ad_library_id: typing.Optional[str] = None,
-        tagged: typing.Optional[PostsAccountRequestTagged] = None,
         post_type: typing.Optional[PostsAccountRequestPostType] = None,
         include_transcript: typing.Optional[PostsAccountRequestIncludeTranscript] = None,
         sort_by: typing.Optional[PostsAccountRequestSortBy] = None,
@@ -884,8 +882,7 @@ class RawAccountClient:
         | Field | Details |
         | --- | --- |
         | `igUsername` | Instagram handle. A leading `@` is ignored. |
-        | `tagged` | Optional. `true` returns posts the account is tagged in. Omit it for the account's own posts. Cannot be combined with `postType=reels`. |
-        | `postType` | Optional, Instagram only. `posts` (default) or `reels`. Cannot be combined with `tagged`. |
+        | `postType` | Optional, Instagram only. `posts` (default) or `reels`. |
         | `includeTranscript` | Optional. `true` transcribes each video and returns `transcript`. Omit it or send `false` to skip transcription. The call takes longer. |
         | `limit` | Optional. Default 20, max 120. |
         | `sortBy` | Ignored. Posts are always most recent. |
@@ -914,16 +911,13 @@ class RawAccountClient:
             Instagram handle. Exactly one of igUsername, tiktokUsername, or facebookAdLibraryId. A leading @ is ignored. sortBy is ignored.
 
         tiktok_username : typing.Optional[str]
-            TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored. Do not send tagged.
+            TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored.
 
         facebook_ad_library_id : typing.Optional[str]
-            Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions. Do not send tagged.
-
-        tagged : typing.Optional[PostsAccountRequestTagged]
-            Only with igUsername. true returns posts the account is tagged in. Omit for the account’s own posts.
+            Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions.
 
         post_type : typing.Optional[PostsAccountRequestPostType]
-            Only with igUsername. posts (default) or reels. Cannot be combined with tagged. Rejected for other identifiers.
+            Only with igUsername. posts (default) or reels. Rejected for other identifiers.
 
         include_transcript : typing.Optional[PostsAccountRequestIncludeTranscript]
             true transcribes each video and returns transcript. Omit or false to skip transcription.
@@ -949,7 +943,6 @@ class RawAccountClient:
                 "igUsername": ig_username,
                 "tiktokUsername": tiktok_username,
                 "facebookAdLibraryId": facebook_ad_library_id,
-                "tagged": tagged,
                 "postType": post_type,
                 "includeTranscript": include_transcript,
                 "sortBy": sort_by,
@@ -2125,7 +2118,6 @@ class AsyncRawAccountClient:
         ig_username: typing.Optional[str] = None,
         tiktok_username: typing.Optional[str] = None,
         facebook_ad_library_id: typing.Optional[str] = None,
-        tagged: typing.Optional[PostsAccountRequestTagged] = None,
         post_type: typing.Optional[PostsAccountRequestPostType] = None,
         include_transcript: typing.Optional[PostsAccountRequestIncludeTranscript] = None,
         sort_by: typing.Optional[PostsAccountRequestSortBy] = None,
@@ -2150,8 +2142,7 @@ class AsyncRawAccountClient:
         | Field | Details |
         | --- | --- |
         | `igUsername` | Instagram handle. A leading `@` is ignored. |
-        | `tagged` | Optional. `true` returns posts the account is tagged in. Omit it for the account's own posts. Cannot be combined with `postType=reels`. |
-        | `postType` | Optional, Instagram only. `posts` (default) or `reels`. Cannot be combined with `tagged`. |
+        | `postType` | Optional, Instagram only. `posts` (default) or `reels`. |
         | `includeTranscript` | Optional. `true` transcribes each video and returns `transcript`. Omit it or send `false` to skip transcription. The call takes longer. |
         | `limit` | Optional. Default 20, max 120. |
         | `sortBy` | Ignored. Posts are always most recent. |
@@ -2180,16 +2171,13 @@ class AsyncRawAccountClient:
             Instagram handle. Exactly one of igUsername, tiktokUsername, or facebookAdLibraryId. A leading @ is ignored. sortBy is ignored.
 
         tiktok_username : typing.Optional[str]
-            TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored. Do not send tagged.
+            TikTok handle. Exactly one identifier. sortBy is optional: most_recent (default) or popular. A leading @ is ignored.
 
         facebook_ad_library_id : typing.Optional[str]
-            Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions. Do not send tagged.
-
-        tagged : typing.Optional[PostsAccountRequestTagged]
-            Only with igUsername. true returns posts the account is tagged in. Omit for the account’s own posts.
+            Facebook Ad Library page id. Exactly one identifier. sortBy is optional: most_recent (default) or most_impressions.
 
         post_type : typing.Optional[PostsAccountRequestPostType]
-            Only with igUsername. posts (default) or reels. Cannot be combined with tagged. Rejected for other identifiers.
+            Only with igUsername. posts (default) or reels. Rejected for other identifiers.
 
         include_transcript : typing.Optional[PostsAccountRequestIncludeTranscript]
             true transcribes each video and returns transcript. Omit or false to skip transcription.
@@ -2215,7 +2203,6 @@ class AsyncRawAccountClient:
                 "igUsername": ig_username,
                 "tiktokUsername": tiktok_username,
                 "facebookAdLibraryId": facebook_ad_library_id,
-                "tagged": tagged,
                 "postType": post_type,
                 "includeTranscript": include_transcript,
                 "sortBy": sort_by,
